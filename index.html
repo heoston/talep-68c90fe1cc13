@@ -79,7 +79,7 @@ main{padding-bottom:max(24px,env(safe-area-inset-bottom))}
   <div class="filters" id="filters"></div>
   <input id="search" type="search" placeholder="Ürün kodu, isim veya telefon ara">
   <div id="list"></div>
-<p style="text-align:center;margin-top:24px"><button id="backup">Yedeği indir</button></p></main>
+</main>
 
 <dialog id="dlg">
   <form id="form" method="dialog">
@@ -149,13 +149,6 @@ main{padding-bottom:max(24px,env(safe-area-inset-bottom))}
     const [status, data] = route(o.method || 'GET', url, o.body ? JSON.parse(o.body) : {});
     return Promise.resolve({ status, ok: status < 400, json: () => Promise.resolve(data) });
   };
-  window.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('backup').onclick = () => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([localStorage.getItem(K) || '[]'], { type: 'application/json' }));
-      a.download = 'talepler-yedek-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
-    };
-  });
 })();
 const STALE_MS = 24 * 3600 * 1000;
 const CLOSED = ['Tamamlandı', 'İptal'];
